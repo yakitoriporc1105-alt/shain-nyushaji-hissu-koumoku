@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>入社初日ルール</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .subtitle {
+            text-align: center;
+            color: #e53935;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #333;
+        }
+        .section ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        .section li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .section li::before {
+            content: "・";
+            position: absolute;
+            left: -15px;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border: 1px solid #ffcc80;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .warning-box-title {
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 8px;
+        }
+        .danger-box {
+            background: #ffebee;
+            border: 1px solid #ef9a9a;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .danger-box-title {
+            font-weight: bold;
+            color: #c62828;
+            margin-bottom: 8px;
+        }
+        .important-box {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .important-box-title {
+            font-weight: bold;
+            color: #1565c0;
+            margin-bottom: 8px;
+        }
+        .subsection {
+            margin-top: 20px;
+        }
+        .subsection-title {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .final-message {
+            background: #333;
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .final-message h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .final-message .highlight {
+            color: #ffeb3b;
+            font-size: 1.3rem;
+            display: block;
+            margin: 10px 0;
+        }
+        .checklist {
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .checklist h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+        .confirm-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .confirm-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .confirm-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .confirm-label {
+            font-weight: bold;
+            width: 200px;
+        }
+        .confirm-circles {
+            display: flex;
+            gap: 20px;
+        }
+        .confirm-circles span {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 2px solid #333;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            font-size: 0.9rem;
+        }
+        .input-field {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            .card {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>入社初日ルール</h1>
+            <p class="subtitle">※必ず読むこと・必ず守ること<br>※守れない人は現場に立てません</p>
+
+            <div class="section">
+                <h3 class="section-title">① 遅刻禁止</h3>
+                <ul>
+                    <li>5分前行動を徹底する</li>
+                    <li>遅刻＝信用ゼロ</li>
+                    <li>理由は関係ない</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">② 返事・聞く姿勢</h3>
+                <ul>
+                    <li>呼ばれたら必ず「はい」と返事をする</li>
+                    <li>先輩の話は正しい姿勢で聞く</li>
+                    <li>体を向ける・目を見る</li>
+                </ul>
+                <div class="warning-box">
+                    <div class="warning-box-title">【禁止事項】</div>
+                    <ul>
+                        <li>もたれる</li>
+                        <li>腕を組む</li>
+                        <li>だらけた姿勢</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">③ 作業台・立ち姿</h3>
+                <ul>
+                    <li>作業台にもたれない</li>
+                    <li>手をついて寄りかからない</li>
+                    <li>腕を組まない</li>
+                </ul>
+                <div class="important-box">
+                    <div class="important-box-title">【理由】</div>
+                    不衛生・だらしない・プロに見えない
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">④ お客様の前での立ち方</h3>
+                <ul>
+                    <li>手は前、または自然に下げる</li>
+                    <li>ポケットに手を入れない</li>
+                    <li>腰に手を当てない</li>
+                </ul>
+                <div class="important-box">
+                    <div class="important-box-title">【重要】</div>
+                    立ち姿＝店の印象
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑤ 定位置管理・整理整頓</h3>
+                <ul>
+                    <li>物は必ず決まった場所に戻す</li>
+                    <li>勝手に配置を変えない</li>
+                    <li>使ったらすぐ片付ける</li>
+                </ul>
+                <div class="warning-box">
+                    <div class="warning-box-title">【注意】</div>
+                    物が無くなる＝全員に迷惑
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑥ 手洗い・衛生</h3>
+                <ul>
+                    <li>何回でも手を洗う</li>
+                    <li>トイレ後・生肉後・作業切替前は必須</li>
+                </ul>
+                <div class="danger-box">
+                    <div class="danger-box-title">【警告】</div>
+                    食中毒は一瞬で起きる
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑦ 生肉・鶏肉の扱い【最重要】</h3>
+                <div class="danger-box">
+                    <div class="danger-box-title">扱いを間違える＝即 食中毒</div>
+                </div>
+                
+                <div class="subsection">
+                    <h4 class="subsection-title">まな板・包丁について</h4>
+                    <ul>
+                        <li>生肉用まな板を必ず使う</li>
+                        <li>使う前にまな板・包丁をアルコール消毒</li>
+                        <li>使い終わったらすぐ洗う（放置しない）</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h4 class="subsection-title">洗浄・消毒について</h4>
+                    <ul>
+                        <li>仕込み後・営業後は必ずハイターをかける</li>
+                        <li>ハイター前に洗剤＋ブラシでしっかりこする</li>
+                        <li>毎日真っ白な状態に仕上げる</li>
+                    </ul>
+                </div>
+
+                <div class="danger-box">
+                    <div class="danger-box-title">【絶対禁止】</div>
+                    <ul>
+                        <li>洗わずにハイターだけ</li>
+                        <li>汚れが残ったまま</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h4 class="subsection-title">二次感染防止について</h4>
+                    <ul>
+                        <li>生肉を触った手で他を触らない</li>
+                        <li>特に冷蔵庫の取手・引き出し・調味料は絶対に触らない</li>
+                        <li>生肉後は必ず手洗いしてから次の作業</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑧ 仕込み・日付管理</h3>
+                <ul>
+                    <li>仕込んだら必ず日付を書く</li>
+                    <li>日付不明は使わない</li>
+                </ul>
+                <div class="danger-box">
+                    <div class="danger-box-title">【厳守】</div>
+                    「もったいない」は理由にならない
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑨ 分からない事は即聞く ― 自己判断禁止</h3>
+                <ul>
+                    <li>少しでも不安なら必ず確認</li>
+                    <li>勝手な判断で動かない</li>
+                    <li>「たぶん」「前の店では」は使わない</li>
+                </ul>
+                <div class="important-box">
+                    <div class="important-box-title">【重要】</div>
+                    ミスは後処理に何倍も時間がかかる
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑩ 指示された事はメモする ― 一回で覚えられないのが普通</h3>
+                <ul>
+                    <li>メモを取らない＝覚える気がない</li>
+                    <li>同じ事を何度も聞かない</li>
+                    <li>教える側の時間は有限</li>
+                </ul>
+                <div class="important-box">
+                    <div class="important-box-title">【心得】</div>
+                    メモする人＝成長が早い
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑪ 作業スピードより「正確さ」 ― 最初は遅くていい、雑はNG</h3>
+                <ul>
+                    <li>急いでミスする方が迷惑</li>
+                    <li>慣れるまでは「確認」が最優先</li>
+                    <li>正確にできてからスピードを上げる</li>
+                </ul>
+                <div class="warning-box">
+                    <div class="warning-box-title">【注意】</div>
+                    雑な人ほど覚えるのが遅い
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑫ 私語・スマホルール ― 仕事中は仕事</h3>
+                <ul>
+                    <li>私語は最低限</li>
+                    <li>スマホは仕事の業務で使う時と緊急時のみ</li>
+                    <li>見られている意識を持つ</li>
+                </ul>
+                <div class="warning-box">
+                    <div class="warning-box-title">【注意】</div>
+                    お客様は意外と全部見てます
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑬ 身だしなみ・清潔感 ― 清潔感は技術より重要</h3>
+                <ul>
+                    <li>髪・爪・服装は常に清潔</li>
+                    <li>爪は短く、マニキュア・装飾NG</li>
+                    <li>匂い（タバコ・香水）注意</li>
+                </ul>
+                <div class="danger-box">
+                    <div class="danger-box-title">【厳守】</div>
+                    不快感を与えた時点でアウト
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑭ ミスした時のルール ― 隠さない・ごまかさない</h3>
+                <ul>
+                    <li>ミスしたらすぐ報告</li>
+                    <li>黙って進めるのが一番危険</li>
+                    <li>怒られるより事故の方が問題</li>
+                </ul>
+                <div class="important-box">
+                    <div class="important-box-title">【約束】</div>
+                    正直な人は守られます
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑮ 「やる事が無い時」の行動 ― 止まらない</h3>
+                <ul>
+                    <li>勝手に突っ立っていない</li>
+                    <li>掃除・補充・確認</li>
+                    <li>分からなければ聞く</li>
+                </ul>
+                <div class="important-box">
+                    <div class="important-box-title">【心得】</div>
+                    仕事は常にあります
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">⑯ 店の基準が"正解" ― 過去の経験は一旦捨てる</h3>
+                <ul>
+                    <li>前の店のやり方は持ち込まない</li>
+                    <li>ここでは「この店の基準」が正解</li>
+                    <li>疑問は後で聞けばいい</li>
+                </ul>
+                <div class="important-box">
+                    <div class="important-box-title">【重要】</div>
+                    合わせられない人は続きません
+                </div>
+            </div>
+
+            <div class="final-message">
+                <h3>最後に</h3>
+                <p>この店では</p>
+                <span class="highlight">「前の店では」</span>
+                <span class="highlight">「たぶん」</span>
+                <span class="highlight">「知らなかった」</span>
+                <p>は通用しません。</p>
+                <br>
+                <p>分からない時は</p>
+                <span class="highlight">必ず聞く</span>
+                <span class="highlight">勝手に決めない</span>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h2>確認チェックリスト</h2>
+            <div class="checklist-item">
+                <input type="checkbox" id="check1">
+                <label for="check1">① 遅刻禁止（5分前行動）を理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check2">
+                <label for="check2">② 返事・聞く姿勢のルールを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check3">
+                <label for="check3">③ 作業台・立ち姿のルールを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check4">
+                <label for="check4">④ お客様の前での立ち方を理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check5">
+                <label for="check5">⑤ 定位置管理・整理整頓のルールを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check6">
+                <label for="check6">⑥ 手洗い・衛生のルールを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check7">
+                <label for="check7">⑦ 生肉・鶏肉の扱い【最重要】を理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check8">
+                <label for="check8">⑧ 仕込み・日付管理のルールを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check9">
+                <label for="check9">⑨ 分からない事は即聞くことを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check10">
+                <label for="check10">⑩ 指示された事はメモすることを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check11">
+                <label for="check11">⑪ 作業スピードより「正確さ」を理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check12">
+                <label for="check12">⑫ 私語・スマホルールを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check13">
+                <label for="check13">⑬ 身だしなみ・清潔感のルールを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check14">
+                <label for="check14">⑭ ミスした時のルールを理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check15">
+                <label for="check15">⑮ 「やる事が無い時」の行動を理解した</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check16">
+                <label for="check16">⑯ 店の基準が"正解"であることを理解した</label>
+            </div>
+        </div>
+
+        <div class="confirm-section">
+            <h2>確認欄</h2>
+            <div class="confirm-row">
+                <span class="confirm-label">読んだ回数（○をつける）</span>
+                <div class="confirm-circles">
+                    <span>1回目</span>
+                    <span>2回目</span>
+                    <span>3回目</span>
+                </div>
+            </div>
+            <div class="confirm-row">
+                <span class="confirm-label">日付</span>
+                <input type="text" class="input-field" placeholder="年/月/日">
+            </div>
+            <div class="confirm-row">
+                <span class="confirm-label">署名</span>
+                <input type="text" class="input-field" placeholder="名前を入力">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
